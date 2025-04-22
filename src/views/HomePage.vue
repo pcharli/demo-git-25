@@ -1,33 +1,9 @@
 <script lang="ts" setup>
 import HomeMenu from '@/components/HomeMenu.vue'
-import { onMounted, ref } from 'vue'
-
-const imageSources: string[] = [
-  '/images/hades.jpg',
-  '/images/hook.jpg',
-  '/images/maleficient.png',
-  '/images/medusa.jpg',
-  '/images/cruela.jpg',
-]
-
-let index = 0
-const isFading = ref(false)
-const vilainImage = ref<HTMLImageElement | null>(null)
-function setNextImage() {
-  isFading.value = true
-  setTimeout(() => {
-    isFading.value = false
-    index = (index + 1) % imageSources.length
-    console.log(imageSources[index])
-    if (vilainImage.value) vilainImage.value.src = imageSources[index]
-    else console.log('Image null')
-  }, 500)
-}
-
-onMounted(() => {
-  console.log('hello')
-  setInterval(setNextImage, 4400)
-})
+import { photoCaroussel } from '@/composables/home_page_script'
+import '@/assets/pageStyles/homePage.css'
+import HostingPopUp from '@/components/HostingPopUp.vue'
+const { vilainImage, isFading } = photoCaroussel()
 </script>
 
 <template>
@@ -41,26 +17,10 @@ onMounted(() => {
     </div>
     <img
       ref="vilainImage"
-      src="/images/cruela.jpg"
+      src="@/assets/images/vilains/cruela.jpg"
       alt="Vilain Image"
       :class="{ fading: isFading }"
     />
   </div>
+  <HostingPopUp />
 </template>
-
-<style>
-.column {
-  width: 700px;
-  display: flex;
-}
-.left_part_menu * {
-  min-width: 90%;
-  margin: 10px 100px 10px 0;
-}
-img {
-  transition: all 0.5s ease-in-out;
-}
-.fading {
-  opacity: 0;
-}
-</style>

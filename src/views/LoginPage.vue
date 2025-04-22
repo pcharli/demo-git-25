@@ -20,6 +20,7 @@ import router from '@/router'
 import { globalVariables } from '@/stores/global_variables'
 import axios from 'axios'
 import { defineComponent } from 'vue'
+
 function submitForm(event: Event) {
   event.preventDefault()
   const email = (document.getElementById('email') as HTMLInputElement).value
@@ -33,7 +34,7 @@ function submitForm(event: Event) {
     .then((response) => {
       if (response.status === 200) {
         console.log(response)
-        document.cookie = 'authToken=' + response.data
+        document.cookie = 'authToken=' + response.data.token
         router.push('/')
       }
     })
