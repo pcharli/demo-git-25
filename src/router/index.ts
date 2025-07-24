@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import LoginPage from '@/views/LoginPage.vue'
 import RegisterPage from '@/views/RegisterPage.vue'
 import HomePage from '@/views/HomePage.vue'
+import GamePage from '@/views/GamePage.vue'
 import axios from 'axios'
 import { getToken, globalVariables } from '@/stores/global_variables'
 import HostingGame from '@/views/HostingGame.vue'
@@ -28,6 +29,11 @@ const router = createRouter({
       path: '/hosting',
       name: 'hostingGame',
       component: HostingGame,
+    },
+    {
+      path: '/game',
+      name: 'playingGame',
+      component: GamePage,
     },
   ],
 })

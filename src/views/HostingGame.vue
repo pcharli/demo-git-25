@@ -1,12 +1,7 @@
 <script lang="ts" setup>
-import {
-  copyGameId,
-  toHomePage,
-  launchGame,
-  gameIdSpanRef,
-  changeGameId,
-} from '@/composables/hosting_game'
-changeGameId()
+import { hostingStore } from '@/stores/hosting_store'
+const hostStore = hostingStore()
+import { copyGameId, toHomePage, launchGame } from '@/composables/page_scripts/hosting_game'
 </script>
 <template>
   <div class="rows">
@@ -14,20 +9,15 @@ changeGameId()
       <section class="playersSection">
         <h2>Joueurs :</h2>
         <div class="informationsContainer">
-          <p>Players 0/4</p>
+          <p>Players 0/2</p>
           <p>
-            Id de la partie :<span id="gameId" ref="gameIdSpanRef">IDXXX</span>
+            Id de la partie : {{ hostStore.gameId }}
             <span id="copyGameId" @click="copyGameId">
               <img src="@/assets/images/icons/clipboard.png" alt="Outil de copie de l'id" />
             </span>
           </p>
         </div>
-        <div class="playersContainer">
-          <p id="host">LUcas</p>
-          <p>LUcas</p>
-          <p>LUcas</p>
-          <p>LUcas</p>
-        </div>
+        <div class="playersContainer"></div>
       </section>
       <section class="friendsSection">
         <h2>Invite Friends :</h2>

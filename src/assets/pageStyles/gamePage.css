@@ -1,0 +1,129 @@
+.hidden {
+    display: none;
+}
+
+#app {
+    width: 100%;
+    justify-content: center;
+}
+
+.villainInfos,
+.stats {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: rgb(37, 37, 37);
+    cursor: pointer;
+    margin: 5px;
+    padding: 2px;
+    border-radius: 5%;
+}
+
+.villainObjective {
+    width: 300px;
+    text-wrap: wrap;
+}
+
+.stats {
+    cursor: default;
+    margin-top: 40px;
+}
+
+.playerContainer {
+    height: 100%;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.coinCircle {
+    background: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgb(6, 6, 72);
+    cursor: pointer;
+}
+
+.selfContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    bottom: 5%;
+    width: 100%;
+    height: 25%;
+    min-height: 150px;
+    margin: 5px;
+}
+
+.villainCard {
+    background-color: rgb(0, 0, 38);
+    height: 150px;
+    width: 120px;
+    margin: 10px;
+}
+
+.playerBoard {
+    display: flex;
+    justify-content: center;
+    width: 50%;
+    height: 100%;
+}
+
+.deck {
+    width: 500px;
+    height: 230px;
+    margin: 5px;
+}
+
+.siteBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 10px 0 10px;
+    width: 20%;
+    height: 100%;
+    background-color: rgb(78, 0, 0);
+}
+
+.villainPiece {
+    background-color: blue;
+    width: 30px;
+    height: 30px;
+
+    :nth-child(1) {
+        display: block;
+    }
+}
+
+.actions {
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.siteAction {
+    border: 1px solid black;
+    border-radius: 50%;
+    height: 35px;
+    width: 35px;
+    margin: 5px;
+}
+
+.draggableZone,
+.pion {
+    height: 100%;
+    width: 100%;
+    font-size: xxx-large;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

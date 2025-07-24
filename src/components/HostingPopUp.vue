@@ -3,7 +3,7 @@ import {
   hostingPasswordStatus,
   hideHostingPopUp,
   createHostGame,
-} from '@/composables/hosting_popup'
+} from '@/composables/page_scripts/hosting_popup'
 </script>
 <template>
   <div class="popUp">
@@ -16,8 +16,8 @@ import {
     </div>
     <input type="password" id="gamePassword" name="gamePassword" disabled />
     <div class="buttons">
-      <button @click="hideHostingPopUp">Retour</button>
       <button @click="createHostGame">Créer</button>
+      <button @click="hideHostingPopUp">Retour</button>
     </div>
   </div>
 </template>
