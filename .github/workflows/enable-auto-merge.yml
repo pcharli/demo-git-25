@@ -13,6 +13,32 @@ jobs:
     if: contains(github.event.pull_request.user.login, 'dependabot')
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout code (required for gh)
+        uses: actions/checkout@v4
+
+      - name: Enable auto-merge
+        uses: peter-evans/enable-pull-request-automerge@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          merge-method: squash
+# .github/workflows/enable-auto-merge.yml
+name: Enable auto-merge for Dependabot
+
+on:
+  pull_request:
+    types:
+      - opened
+      - labeled
+      - synchronize
+
+jobs:
+  enable-auto-merge:
+    if: contains(github.event.pull_request.user.login, 'dependabot')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code (required for gh)
+        uses: actions/checkout@v4
+
       - name: Enable auto-merge
         uses: peter-evans/enable-pull-request-automerge@v3
         with:
