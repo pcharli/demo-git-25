@@ -13,16 +13,11 @@ permissions:
 
 jobs:
   enable-auto-merge:
-    if: contains(github.event.pull_request.user.login, 'dependabot')
     runs-on: ubuntu-latest
     steps:
-      - name: Enable auto-merge for Dependabot PRs
-        uses: peter-evans/enable-pull-request-automerge@v3
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          merge-method: squash
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Merge PR with GitHub CLI
-        run: gh pr merge https://github.com/VDZ-Brothers/vilainous-frontend/pull/${{ github.event.pull_request.number }} --squash --auto
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # other steps that use git
+      - name: Your step that uses git
+        run: git status
