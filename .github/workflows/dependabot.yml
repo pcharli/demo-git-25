@@ -1,18 +1,14 @@
-name: Enable auto-merge for Dependabot PRs
-on:
-  pull_request:
-    types: [opened, synchronize]
-jobs:
-  automerge:
-    if: github.actor == 'dependabot[bot]' && contains(github.event.pull_request.title, 'Dependabot') && steps.metadata.outputs.update-type == 'version-update:semver-patch'
-    runs-on: ubuntu-latest
-    permissions:
-      pull-requests: write
-      contents: write
-    steps:
-      - name: Enable auto-merge for Dependabot PRs
-        run: |
-          gh pr merge --auto --merge "$PR_URL"
-        env:
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+version: 2
+updates:
+  - package-ecosystem: "npm" # ou "pip", "maven", etc.
+    directory: "/" # racine du projet ou autre chemin
+    schedule:
+      interval: "daily"
+    target-branch: "develop"
+    commit-message:
+      prefix: "chore"
+    labels:
+      - "dependencies"
+    open-pull-requests-limit: 10
+    automerge: true
+    merge-strategy: "squash"
