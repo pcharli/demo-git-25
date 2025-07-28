@@ -2,21 +2,22 @@
 name: Enable auto-merge for Dependabot
 
 on:
-  pull_request:
+  pull_request_target:
     types:
       - opened
       - labeled
       - synchronize
+
+permissions:
+  pull-requests: write
+  contents: read
 
 jobs:
   enable-auto-merge:
     if: contains(github.event.pull_request.user.login, 'dependabot')
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code (required for gh)
-        uses: actions/checkout@v4
-
-      - name: Enable auto-merge
+      - name: Enable auto-merge for Dependabot PRs
         uses: peter-evans/enable-pull-request-automerge@v3
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
