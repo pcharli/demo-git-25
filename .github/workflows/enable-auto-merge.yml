@@ -18,8 +18,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Debug PR actor
+        run: echo "Actor is ${{ github.actor }}"
+
       - name: Enable auto-merge for Dependabot PR
-        if: github.actor == 'dependabot'
+        if: contains(github.actor, 'dependabot')
         uses: peter-evans/enable-pull-request-automerge@v2
         with:
           pull-request-number: ${{ github.event.pull_request.number }}
