@@ -18,6 +18,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # other steps that use git
-      - name: Your step that uses git
-        run: git status
+      - name: Enable auto-merge for Dependabot PR
+        if: github.actor == 'dependabot[bot]'
+        uses: peter-evans/enable-pull-request-automerge@v2
+        with:
+          pull-request-number: ${{ github.event.pull_request.number }}
+          merge-method: squash
