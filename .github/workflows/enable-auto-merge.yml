@@ -22,7 +22,7 @@ jobs:
         run: echo "Actor is ${{ github.actor }}"
 
       - name: Enable auto-merge for Dependabot PR
-        if: contains(github.actor, 'dependabot')
+        if: startsWith(github.event.pull_request.title, 'Bump ')
         uses: peter-evans/enable-pull-request-automerge@v2
         with:
           pull-request-number: ${{ github.event.pull_request.number }}
