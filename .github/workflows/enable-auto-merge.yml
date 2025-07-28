@@ -27,3 +27,4 @@ jobs:
         with:
           pull-request-number: ${{ github.event.pull_request.number }}
           merge-method: squash
+          github-token: ${{ secrets.GITHUB_TOKEN }}
