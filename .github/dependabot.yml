@@ -9,7 +9,6 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "daily"
-      version: 2
     target-branch: "develop"
     commit-message:
       prefix: "Bump"
