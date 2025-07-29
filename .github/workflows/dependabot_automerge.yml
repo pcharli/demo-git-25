@@ -13,11 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     if: startsWith(github.event.pull_request.title, 'Bump')
     steps:
-      - name: Auto-approve
-        uses: hmarr/auto-approve-action@v3
-        with:
-          github-token: "${{ secrets.GITHUB_TOKEN }}"
-
       - name: Enable auto-merge
         uses: peter-evans/enable-pull-request-automerge@v3
         with:
